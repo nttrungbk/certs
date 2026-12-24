@@ -13,7 +13,7 @@
       --text-main: #f3f4f6;
       --text-muted: #94a3b8;
       --accent-blue: #38bdf8;
-      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
       --pdf-accent: #e2e8f0;
     }
 
@@ -62,14 +62,14 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 64px 20px 48px;
     }
 
     /* Header */
     header {
-      margin-bottom: 40px;
+      margin-bottom: 36px;
       animation: fadeUp 0.6s ease-out both;
     }
 
@@ -198,6 +198,12 @@
       border: 1px solid rgba(56, 189, 248, 0.2);
     }
 
+    .tag-both {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.26);
+    }
+
     .tag-pdf {
       background: rgba(148, 163, 184, 0.12);
       color: var(--pdf-accent);
@@ -217,14 +223,21 @@
     }
 
     /* Action Buttons */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn {
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 500;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -269,10 +282,14 @@
       50% { opacity: 0.55; transform: scale(0.9); }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .card {
         flex-direction: column;
         align-items: flex-start;
+      }
+      .actions {
+        width: 100%;
+        flex-direction: column;
       }
       .btn {
         width: 100%;
@@ -296,68 +313,13 @@
 
     <div class="filters">
       <button class="filter-btn active" data-filter="all">All Credentials</button>
+      <button class="filter-btn" data-filter="both">Online + PDF</button>
       <button class="filter-btn" data-filter="online">Online Verified</button>
       <button class="filter-btn" data-filter="pdf">PDF Documents</button>
     </div>
 
     <div class="grid" id="credential-grid">
-      <!-- Online Badge -->
-      <div class="card" data-type="online">
-        <div class="card-info">
-          <div class="card-meta">
-            <span class="tag">Online Verified</span>
-            <span class="issuer">HRCI &bull; Issued 2025</span>
-          </div>
-          <h2>PHRi – Professional in Human Resources – International</h2>
-        </div>
-        <a class="btn" href="https://www.credly.com/badges/..." target="_blank" rel="noopener">
-          Verify Online &#8599;
-        </a>
-      </div>
-
-      <!-- Online Badge -->
-      <div class="card" data-type="online">
-        <div class="card-info">
-          <div class="card-meta">
-            <span class="tag">Online Verified</span>
-            <span class="issuer">HRCI &bull; Issued 2023</span>
-          </div>
-          <h2>aPHRi – Associate Professional in Human Resources – International</h2>
-        </div>
-        <a class="btn" href="https://www.credly.com/badges/..." target="_blank" rel="noopener">
-          Verify Online &#8599;
-        </a>
-      </div>
-
-            <!-- Online Badge -->
-      <div class="card" data-type="online">
-        <div class="card-info">
-          <div class="card-meta">
-            <span class="tag">Online Verified</span>
-            <span class="issuer">TMForum &bull; Issued 2021</span>
-          </div>
-          <h2>Business Development Manager</h2>
-        </div>
-        <a class="btn" href="https://www.tmforum.org/training-certification-leaderboard/exams-search/?sf_leaderboard_search%5Bindividual%5D=trung+nguyen+tien&sf_leaderboard_search%5Bemail%5D=&sf_leaderboard_search%5Bcompany%5D=&sf_leaderboard_search%5Bcertification%5D=" target="_blank" rel="noopener">
-          Verify Online &#8599;
-        </a>
-      </div>
-
-      <!-- Online Badge -->
-      <div class="card" data-type="online">
-        <div class="card-info">
-          <div class="card-meta">
-            <span class="tag">Online Verified</span>
-            <span class="issuer">TMForum &bull; Issued 2021</span>
-          </div>
-          <h2>Frameworx Transformation Manager</h2>
-        </div>
-        <a class="btn" href="https://www.tmforum.org/training-certification-leaderboard/exams-search/?sf_leaderboard_search%5Bindividual%5D=trung+nguyen+tien&sf_leaderboard_search%5Bemail%5D=&sf_leaderboard_search%5Bcompany%5D=&sf_leaderboard_search%5Bcertification%5D=" target="_blank" rel="noopener">
-          Verify Online &#8599;
-        </a>
-      </div>
-
-<!-- PDF Document -->
+      <!-- PDF Document: Bidding -->
       <div class="card" data-type="pdf">
         <div class="card-info">
           <div class="card-meta">
@@ -366,12 +328,90 @@
           </div>
           <h2>Professional Certificate in Bidding and Contractor Selection</h2>
         </div>
-        <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_Bidding_2026.pdf" target="_blank" rel="noopener">
-          View PDF &#8599;
-        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_Bidding_2026.pdf" target="_blank" rel="noopener">
+            View PDF &#8599;
+          </a>
+        </div>
       </div>
       
-      <!-- PDF Document -->
+      <!-- Both Online & PDF: PHRi -->
+      <div class="card" data-type="both">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="tag tag-both">Online + PDF</span>
+            <span class="issuer">HRCI &bull; Issued 2025</span>
+          </div>
+          <h2>PHRi – Professional in Human Resources – International</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.credly.com/badges/..." target="_blank" rel="noopener">
+            Verify Online &#8599;
+          </a>
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_PHRi_2025.pdf" target="_blank" rel="noopener">
+            PDF &#8599;
+          </a>
+        </div>
+      </div>
+
+      <!-- Both Online & PDF: aPHRi -->
+      <div class="card" data-type="both">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="tag tag-both">Online + PDF</span>
+            <span class="issuer">HRCI &bull; Issued 2023</span>
+          </div>
+          <h2>aPHRi – Associate Professional in Human Resources – International</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.credly.com/badges/..." target="_blank" rel="noopener">
+            Verify Online &#8599;
+          </a>
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_aPHRi_2023.pdf" target="_blank" rel="noopener">
+            PDF &#8599;
+          </a>
+        </div>
+      </div>
+
+      <!-- Both Online & PDF: TMForum Business Development Manager -->
+      <div class="card" data-type="both">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="tag tag-both">Online + PDF</span>
+            <span class="issuer">TMForum &bull; Issued 2021</span>
+          </div>
+          <h2>Business Development Manager</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.tmforum.org/training-certification-leaderboard/exams-search/?sf_leaderboard_search%5Bindividual%5D=trung+nguyen+tien&sf_leaderboard_search%5Bemail%5D=&sf_leaderboard_search%5Bcompany%5D=&sf_leaderboard_search%5Bcertification%5D=" target="_blank" rel="noopener">
+            Verify Online &#8599;
+          </a>
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_Business_Development_Manager.pdf" target="_blank" rel="noopener">
+            PDF &#8599;
+          </a>
+        </div>
+      </div>
+
+      <!-- Both Online & PDF: TMForum Frameworx Transformation Manager -->
+      <div class="card" data-type="both">
+        <div class="card-info">
+          <div class="card-meta">
+            <span class="tag tag-both">Online + PDF</span>
+            <span class="issuer">TMForum &bull; Issued 2021</span>
+          </div>
+          <h2>Frameworx Transformation Manager</h2>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://www.tmforum.org/training-certification-leaderboard/exams-search/?sf_leaderboard_search%5Bindividual%5D=trung+nguyen+tien&sf_leaderboard_search%5Bemail%5D=&sf_leaderboard_search%5Bcompany%5D=&sf_leaderboard_search%5Bcertification%5D=" target="_blank" rel="noopener">
+            Verify Online &#8599;
+          </a>
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_Frameworx_Transformation_Manager.pdf" target="_blank" rel="noopener">
+            PDF &#8599;
+          </a>
+        </div>
+      </div>
+
+      <!-- PDF Document: TOEIC -->
       <div class="card" data-type="pdf">
         <div class="card-info">
           <div class="card-meta">
@@ -380,11 +420,14 @@
           </div>
           <h2>TOEIC</h2>
         </div>
-        <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_TOEIC_2019.pdf" target="_blank" rel="noopener">
-          View PDF &#8599;
-        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_TOEIC_2019.pdf" target="_blank" rel="noopener">
+            View PDF &#8599;
+          </a>
+        </div>
       </div>
 
+      <!-- PDF Document: TCF -->
       <div class="card" data-type="pdf">
         <div class="card-info">
           <div class="card-meta">
@@ -393,11 +436,12 @@
           </div>
           <h2>TCF - Test de connaissance du français</h2>
         </div>
-        <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_TCF_2011.pdf" target="_blank" rel="noopener">
-          View PDF &#8599;
-        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="NGUYEN_TIEN_TRUNG_TCF_2011.pdf" target="_blank" rel="noopener">
+            View PDF &#8599;
+          </a>
+        </div>
       </div>
-      
     </div>
 
     <footer>
@@ -416,7 +460,12 @@
 
         const filter = btn.dataset.filter;
         cards.forEach(card => {
-          const match = filter === 'all' || card.dataset.type === filter;
+          const type = card.dataset.type;
+          const match =
+            filter === 'all' ||
+            type === filter ||
+            (filter === 'online' && type === 'both') ||
+            (filter === 'pdf' && type === 'both');
           card.style.display = match ? 'flex' : 'none';
         });
       });
